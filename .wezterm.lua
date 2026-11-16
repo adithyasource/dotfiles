@@ -1,8 +1,6 @@
 local w = require("wezterm")
 local is_win = w.target_triple:find("windows")
 
-w.on("format-window-title", function() return "terminal" end)
-
 local function activate_or_create_tab(index)
   return w.action_callback(function(window, pane)
     local mux_window = window:mux_window()
