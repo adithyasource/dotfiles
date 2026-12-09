@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "appVersion": "2.26.0",
+  "exportedAt": "2026-12-09T22:04:11.224246Z",
+  "platform": "windows",
+  "prefs": {
+    "library_density": {
+      "type": "int",
+      "value": 5
+    },
+    "ambient_lighting": {
+      "type": "bool",
+      "value": false
+    },
+    "show_performance_overlay": {
+      "type": "bool",
+      "value": false
+    },
+    "volume": {
+      "type": "double",
+      "value": 100.0
+    },
+    "enable_hdr": {
+      "type": "bool",
+      "value": true
+    },
+    "theme_mode": {
+      "type": "string",
+      "value": "oled"
+    },
+    "use_global_hubs": {
+      "type": "bool",
+      "value": true
+    },
+    "use_external_player": {
+      "type": "bool",
+      "value": false
+    },
+    "audio_passthrough": {
+      "type": "bool",
+      "value": false
+    },
+    "hidden_libraries": {
+      "type": "string",
+      "value": "[\"2689cd7a9f3f4135bd83c69931688909:cf03544d178751fd9a3744f01f5a570f\",\"2689cd7a9f3f4135bd83c69931688909:423c4d0958d5c4755db4e2d382a64610\"]"
+    },
+    "library_tab_2689cd7a9f3f4135bd83c69931688909:a5b41944f2af03e9b3d39aef89a723a3": {
+      "type": "string",
+      "value": "browse"
+    },
+    "video_player_navigation_enabled": {
+      "type": "bool",
+      "value": false
+    },
+    "auto_check_updates_on_startup": {
+      "type": "bool",
+      "value": false
+    },
+    "view_mode": {
+      "type": "string",
+      "value": "grid"
+    },
+    "episode_poster_mode": {
+      "type": "string",
+      "value": "seasonPoster"
+    },
+    "library_tab_2689cd7a9f3f4135bd83c69931688909:c8ca023cdbb96c78e4de5fcb477df512": {
+      "type": "string",
+      "value": "browse"
+    },
+    "subtitle_position": {
+      "type": "int",
+      "value": 90
+    },
+    "libraries_section_expanded": {
+      "type": "bool",
+      "value": true
+    },
+    "show_hero_section": {
+      "type": "bool",
+      "value": false
+    },
+    "shader_preset_scope": {
+      "type": "string",
+      "value": "title"
+    },
+    "sync_offset_scope": {
+      "type": "string",
+      "value": "title"
+    },
+    "scoped_player_pref_values": {
+      "type": "string",
+      "value": "{\"shader_preset\":{\"title:2689cd7a9f3f4135bd83c69931688909:78841fea4b52fb342efddbd7e2eef159\":{\"v\":\"none\",\"t\":1793716218708}},\"subtitle_sync_offset\":{\"title:2689cd7a9f3f4135bd83c69931688909:6e404d4151313b2c9bbfdb8c711410e4\":{\"v\":-1550,\"t\":1793903315939},\"title:2689cd7a9f3f4135bd83c69931688909:5a9fcaaf86b282bfc38107011dca3372\":{\"v\":2200,\"t\":1796563596659}}}"
+    },
+    "default_box_fit_mode": {
+      "type": "int",
+      "value": 0
+    },
+    "default_playback_speed": {
+      "type": "double",
+      "value": 1.0
+    },
+    "audio_normalization": {
+      "type": "bool",
+      "value": false
+    },
+    "enable_hardware_decoding": {
+      "type": "bool",
+      "value": true
+    },
+    "match_refresh_rate": {
+      "type": "bool",
+      "value": true
+    },
+    "audio_channel_limit": {
+      "type": "string",
+      "value": "original"
+    },
+    "direct_play_covered_quality": {
+      "type": "bool",
+      "value": false
+    },
+    "always_keep_sidebar_open": {
+      "type": "bool",
+      "value": true
+    },
+    "grid_spacing": {
+      "type": "string",
+      "value": "spacious"
+    }
+  }
+}
