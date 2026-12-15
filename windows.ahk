@@ -23,7 +23,6 @@ Return
 
 #^w::ToggleApp("zapfast.exe", "C:\Users\getsg\AppData\Local\Programs\ZapFast\zapfast.exe")
 #^d::ToggleApp("Discord.exe", "C:\Users\getsg\AppData\Local\Discord\Discord.exe")
-#^s::ToggleApp("Spotify.exe", "C:\Users\getsg\AppData\Roaming\Spotify\Spotify.exe")
 
 ToggleApp(exe, path)
 {
