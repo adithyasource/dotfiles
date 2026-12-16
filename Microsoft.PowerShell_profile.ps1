@@ -10,4 +10,4 @@ function rmrf {
     Remove-Item -Path $path -Recurse -Force
 }
 
-Set-Alias cdl cdd
+Set-Alias asd lazygit
