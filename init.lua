@@ -36,7 +36,7 @@ vim.keymap.set("v", "J", ":m '>+1<CR>gv-gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv-gv")
 vim.keymap.set("v", "D", "<del>")
 vim.keymap.set("x", "p", '"_dP')
-vim.keymap.set("i", "<C-n>", "<C-x><C-o>")
+vim.keymap.set('i', '<C-n>', function() return vim.fn.pumvisible() == 1 and '<C-n>' or '<C-x><C-o>' end, { expr = true })
 vim.keymap.set("i", "<C-b>", "<C-x><C-n>")
 vim.keymap.set("t", "<C-\\>", "<C-\\><C-n>")
 vim.keymap.set({ "n", "v" }, "<C-j>", "5j")
@@ -59,6 +59,9 @@ vim.lsp.config("ts_ls", {
   on_attach = function(c)
     c.server_capabilities.documentFormattingProvider = false
   end
+})
+vim.lsp.config('*', {
+  on_attach = function(_, bufnr) vim.bo[bufnr].omnifunc = 'v:lua.vim.lsp.omnifunc' end,
 })
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
