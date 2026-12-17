@@ -37,6 +37,7 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv-gv")
 vim.keymap.set("v", "D", "<del>")
 vim.keymap.set("x", "p", '"_dP')
 vim.keymap.set('i', '<C-n>', function() return vim.fn.pumvisible() == 1 and '<C-n>' or '<C-x><C-o>' end, { expr = true })
+vim.keymap.set("i", "<C-l>", function() return vim.fn.pumvisible() == 1 and "<C-y>" or "<C-l>" end, { expr = true })
 vim.keymap.set("i", "<C-b>", "<C-x><C-n>")
 vim.keymap.set("t", "<C-\\>", "<C-\\><C-n>")
 vim.keymap.set({ "n", "v" }, "<C-j>", "5j")
@@ -48,6 +49,7 @@ vim.pack.add({
   "https://github.com/nvim-mini/mini.files",
   "https://github.com/nvim-mini/mini.pick",
   "https://github.com/nvim-mini/mini.diff",
+  "https://github.com/nvim-mini/mini.surround",
   "https://github.com/adithyasource/spearmint.nvim"
 })
 vim.lsp.enable({
@@ -73,4 +75,5 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 require('mini.files').setup()
 require('mini.pick').setup()
 require('mini.diff').setup()
+require('mini.surround').setup()
 require('spearmint').setup()
