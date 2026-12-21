@@ -18,9 +18,7 @@ vim.opt.wildignore:append({ "**/node_modules/*", "**/target/*", "**/dist/*", "**
 vim.api.nvim_set_hl(0, "MiniPickMatchCurrent", { reverse = true })
 vim.filetype.add({ extension = { vsh = "glsl", fsh = "glsl" } })
 
-vim.keymap.set("n", "<C-s>", function()
-  vim.lsp.buf.format(); vim.cmd("w")
-end)
+vim.keymap.set("n", "<C-s>", function() vim.lsp.buf.format(); vim.cmd("w") end)
 vim.keymap.set("n", "<C-e>", function() MiniFiles.open() end)
 vim.keymap.set("n", "<C-p>", function() MiniPick.builtin.files() end)
 vim.keymap.set("n", "<C-f>", function() MiniPick.builtin.grep_live() end)
@@ -46,10 +44,7 @@ vim.keymap.set({ "n", "v" }, "d", '"_d')
 
 vim.pack.add({
   "https://github.com/neovim/nvim-lspconfig",
-  "https://github.com/nvim-mini/mini.files",
-  "https://github.com/nvim-mini/mini.pick",
-  "https://github.com/nvim-mini/mini.diff",
-  "https://github.com/nvim-mini/mini.surround",
+  "https://github.com/nvim-mini/mini.nvim",
   "https://github.com/adithyasource/spearmint.nvim"
 })
 vim.lsp.enable({
@@ -57,13 +52,13 @@ vim.lsp.enable({
   "svelte", "ruff", "ty", "clangd", "gopls", "rust_analyzer",
   "glsl_analyzer", "lua_ls"
 })
-vim.lsp.config("ts_ls", {
-  on_attach = function(c)
-    c.server_capabilities.documentFormattingProvider = false
-  end
-})
 vim.lsp.config('*', {
-  on_attach = function(_, bufnr) vim.bo[bufnr].omnifunc = 'v:lua.vim.lsp.omnifunc' end,
+  on_attach = function(c, bufnr)
+    vim.bo[bufnr].omnifunc = 'v:lua.vim.lsp.omnifunc'
+    if c.name == 'ts_ls' then
+      c.server_capabilities.documentFormattingProvider = false
+    end
+  end,
 })
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
@@ -72,8 +67,8 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
+require('mini.surround').setup()
 require('mini.files').setup()
 require('mini.pick').setup()
 require('mini.diff').setup()
-require('mini.surround').setup()
 require('spearmint').setup()
