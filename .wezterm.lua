@@ -22,11 +22,41 @@ local function activate_or_create_tab(index)
   end)
 end
 
+local function toggle_centered_width()
+  return w.action_callback(function(window, pane)
+    local overrides = window:get_config_overrides() or {}
+
+    if overrides.window_padding then
+      overrides.window_padding = nil
+    else
+      local target_cols = 100
+      local dimensions = window:get_dimensions()
+      local pane_dimensions = pane:get_dimensions()
+
+      local cell_width =
+          pane_dimensions.pixel_width / pane_dimensions.cols
+
+      local padding =
+          math.max(0, (dimensions.pixel_width - target_cols * cell_width) / 2)
+
+      overrides.window_padding = {
+        left = padding,
+        right = padding,
+        top = 0,
+        bottom = 0,
+      }
+    end
+
+    window:set_config_overrides(overrides)
+  end)
+end
+
 return {
   window_padding = { left = 0, right = 0, top = 0, bottom = 0 },
   use_fancy_tab_bar = false,
   initial_cols = 90,
   initial_rows = 30,
+
   colors = {
     foreground = "#B5B5B5",
     background = "#303030",
@@ -44,10 +74,12 @@ return {
       "#a0b77d", "#a3a3a3", "#d8d8d8", "#D8D8D8"
     }
   },
+
   font = w.font("ABC Areal Mono"),
   font_size = is_win and 10 or 16,
   default_prog = is_win and { "powershell.exe", "-NoLogo" },
   enable_tab_bar = false,
+
   keys = {
     {
       key = "q",
@@ -68,6 +100,11 @@ return {
       key = "d",
       mods = "ALT",
       action = activate_or_create_tab(3),
+    },
+    {
+      key = "w",
+      mods = "ALT",
+      action = toggle_centered_width(),
     },
   },
 }
