@@ -1,5 +1,3 @@
-# scroll step size 150px
-# no smooth scrolling
 unmap f
 map <a-s> LinkHints.activateMode
 unmap i
@@ -7,6 +5,13 @@ unmap o
 unmap /
 unmap t
 unmap F
+unmap b
+unmap h
+unmap l
+unmap r
 map <a-S> LinkHints.activateModeToOpenInNewTab
 map <c-d> scrollPageDown
 map <c-u> scrollPageUp
+
+# scroll step size 150px
+# no smooth scrolling
